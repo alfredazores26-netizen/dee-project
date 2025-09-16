@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Things I Love About Dee 🌹</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --accent:#d0003a;
+      --accent-2:#ff5970;
+      --card-bg: #fff0f5;
+    }
+
+    html,body { height:100%; margin:0; }
+    body{
+      font-family: "Comic Sans MS", "Trebuchet MS", sans-serif;
+      background: linear-gradient(120deg, #ffe7ec, #ffd5de, #ffe1f0, #fff0f5);
+      background-size: 400% 400%;
+      animation: bgShift 12s linear infinite;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    @keyframes bgShift{
+      0% { background-position:0% 50%;}
+      50% { background-position:100% 50%;}
+      100% { background-position:0% 50%;}
+    }
+
+    button#revealBtn{
+      position: absolute;
+      top:16px;
+      left:50%;
+      transform:translateX(-50%);
+      background: linear-gradient(180deg,var(--accent),var(--accent-2));
+      color:white;
+      border:none;
+      padding:10px 18px;
+      border-radius:20px;
+      font-size:16px;
+      cursor:pointer;
+      box-shadow:0 8px 24px rgba(208,0,58,0.18);
+    }
+    button#revealBtn:active{ transform: translateX(-50%) translateY(2px); }
+
+    .flower, .sparkle {
+      position: absolute;
+      user-select:none;
+      pointer-events:none;
+      animation-timing-function: ease;
+    }
+    @keyframes floatUp {
+      0% {
+        transform: translateY(110vh) scale(0.6) rotate(0deg);
+        opacity: 0;
+      }
+      18% { opacity: 1; }
+      100% {
+        transform: translateY(-20vh) scale(1.15) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .message {
+      position: absolute;
+      bottom:24px;
+      text-align:center;
+      width:100%;
+      font-size:20px;
+      color:var(--accent);
+      font-weight:700;
+      text-shadow: 1px 1px 6px rgba(0,0,0,0.06);
+    }
+
+    .note {
+      position: absolute;
+      top:50%;
+      left:50%;
+      transform: translate(-50%,-50%) scale(0.95);
+      width: min(86vw, 420px);
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.12);
+      color: #9a002e;
+      display: none;
+      text-align: left;
+      line-height:1.35;
+    }
+    .note.show { display:block; animation: popIn .36s cubic-bezier(.2,.8,.2,1) forwards; }
+    @keyframes popIn {
+      from { opacity:0; transform: translate(-50%,-50%) scale(0.86); }
+      to   { opacity:1; transform: translate(-50%,-50%) scale(1); }
+    }
+
+    .note .title {
+      font-weight:900;
+      font-size:18px;
+      color: var(--accent);
+      margin-bottom:8px;
+    }
+    .note .quote {
+      font-style:italic;
+      margin-bottom:10px;
+      color:#7a002f;
+    }
+    .note .body {
+      font-size:15px;
+      color:#5a0026;
+      margin-bottom:8px;
+    }
+    .note .emoji {
+      font-size:20px;
+      display:inline-block;
+      margin-left:8px;
+    }
+
+    .closeBtn{
+      position:absolute;
+      top:8px;
+      right:10px;
+      background:transparent;
+      border:none;
+      font-size:18px;
+      color: #b3003a;
+      cursor:pointer;
+    }
+
+    @media (max-width:420px){
+      .note { padding:14px; }
+      .note .title { font-size:16px; }
+      .message { font-size:18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="message">No words will ever fully express how I see, feel and think about you. But may these words just show even a bit of that. 🌹</div>
+  <button id="revealBtn">Click me 🌹</button>
+
+  <div class="note" id="hiddenNote" role="dialog" aria-live="polite"></div>
+
+  <script>
+    const flowers = ["🌹","🌺","🌷","💮","🌸","❤️","💐"];
+    const sparkles = ["✨","💕","💓","💖","💞"];
+    const messages = [
+      {
+        title: "Your smile!",
+        quote: "“I love that feeling I get when I see you smile.”",
+        body: "I’ll never get tired of your smile, it has the power to brighten up my whole day in an instant. It’s my favorite curve on your body",
+        emoji: "😊🌹"
+      },
+      {
+        title: "Your eyes!",
+        quote: "“There was Forever in those eyes.”",
+        body: "Your eyes hold a universe I get lost in and I never want to find my way out. Everything is beautiful when you look at it with love, and yours hold so much of that <3",
+        emoji: "😍❤️"
+      },
+      {
+        title: "Your strength!",
+        quote: "“I breathe in my courage and exhale my fear because of you.”",
+        body: "Every time I see how strong you are, I’m only so in awe. You put up with the hardest obstacles in your life, and most times with a smile on your face. It makes you so much more beautiful <3",
+        emoji: "💪🌺"
+      },
+      {
+        title: "Your laugh!",
+        quote: "“She could crack a joke and I’d laugh, not only because of the joke but because I get to hear hers too.”",
+        body: "I love it when I get to hear your laugh. When we’re having a goofy moment or laughing at some meme. It’s music to my ears, my favorite kind <3",
+        emoji: "😂💓"
+      },
+      {
+        title: "Your voice!",
+        quote: "“If a sound could feel like home.”",
+        body: "Your voice always feels like home to me, whether you’re ranting, laughing, or just saying my name. It’s the most beautiful sound my ears will ever hear <3",
+        emoji: "🎶❤️"
+      },
+      {
+        title: "You!",
+        quote: "“A pure soul is like a clear blue sky. You might not notice it, but it allows sunshine to pour onto Earth.”",
+        body: "At the end of the day, it’s not just your smile, your laugh, or your eyes, but you. Everything about you and everything you embody. The way it shines in everything you do, even when you can’t see it in yourself. I see that everyday.",
+        emoji: "🌟💐"
+      }
+    ];
+
+    const note = document.getElementById("hiddenNote");
+    const btn = document.getElementById("revealBtn");
+
+    function spawnFloating(charSet, durationRange = [6,10], sizeRange = [18,36]) {
+      const el = document.createElement('div');
+      el.className = charSet === sparkles ? 'sparkle' : 'flower';
+      el.textContent = charSet[Math.floor(Math.random() * charSet.length)];
+      el.style.left = (5 + Math.random() * 90) + 'vw';
+      const dur = (durationRange[0] + Math.random() * (durationRange[1]-durationRange[0]));
+      el.style.animation = `floatUp ${dur}s linear`;
+      el.style.fontSize = (sizeRange[0] + Math.random() * (sizeRange[1] - sizeRange[0])) + 'px';
+      document.body.appendChild(el);
+      setTimeout(()=> el.remove(), (dur*1000)+200);
+    }
+
+    setInterval(()=> spawnFloating(flowers, [8,12], [22,40]), 850);
+    setInterval(()=> spawnFloating(sparkles, [5,9], [14,26]), 1400);
+
+    function showRandomNote(){
+      const idx = Math.floor(Math.random() * messages.length);
+      const m = messages[idx];
+      note.innerHTML = `
+        <button class="closeBtn" id="closeNoteInner">✕</button>
+        <div class="title">${m.title} <span class="emoji">${m.emoji}</span></div>
+        <div class="quote">${m.quote}</div>
+        <div class="body">${m.body}</div>
+      `;
+      note.classList.add('show');
+      note.style.display = 'block';
+      document.getElementById('closeNoteInner').onclick = ()=> {
+        note.classList.remove('show');
+        setTimeout(()=> note.style.display='none',200);
+      }
+    }
+
+    btn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      showRandomNote();
+    });
+
+    document.addEventListener('keydown', (e)=>{
+      if (e.key === "Escape" && note.classList.contains('show')) {
+        note.classList.remove('show');
+        setTimeout(()=> note.style.display = 'none', 200);
+      }
+    });
+  </script>
+</body>
+</html>
